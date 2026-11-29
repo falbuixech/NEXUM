@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Nexum.Views.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Nexum.ViewModels"
+    xmlns:loc="using:Nexum.Localization"
+    xmlns:conv="using:CommunityToolkit.WinUI.Converters">
+
+    <Page.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+    </Page.Resources>
+
+    <Grid Padding="16,2,16,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" ColumnSpacing="8" Margin="2,0,2,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="GreetingText"
+                       VerticalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis"
+                       Visibility="Collapsed" />
+
+            <Button x:Name="HomeSettingsButton"
+                    Grid.Column="1"
+                    Width="32"
+                    Height="32"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="OnHomeSettingsClick"
+                    AutomationProperties.Name="{loc:Loc Key=Settings}"
+                    ToolTipService.ToolTip="{loc:Loc Key=Settings}">
+                <FontIcon Glyph="&#xE713;" FontSize="14" />
+            </Button>
+        </Grid>
+
+        <ItemsRepeater x:Name="TileRepeater"
+                       Grid.Row="1"
+                       Margin="0,0,0,14"
+                       ItemsSource="{x:Bind ViewModel.TileItems}">
+            <ItemsRepeater.Layout>
+                <UniformGridLayout MinItemWidth="64"
+                                   MinItemHeight="64"
+                                   MaximumRowsOrColumns="4"
+                                   ItemsStretch="Fill"
+                                   MinColumnSpacing="10"
+                                   MinRowSpacing="10"
+                                   Orientation="Horizontal" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+                <DataTemplate x:DataType="vm:WebItemViewModel">
+                    <Button Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnItemClick"
+                            Tag="{x:Bind}"
+                            AutomationProperties.Name="{x:Bind Title}"
+                            ToolTipService.ToolTip="{x:Bind Title}">
+                        <Border Width="{StaticResource NexumTileSize}"
+                                Height="{StaticResource NexumTileSize}"
+                                CornerRadius="12"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1">
+                            <Grid>
+                                <TextBlock Text="{x:Bind Initial}"
+                                           FontSize="18"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="{x:Bind TileBrush}"
+                                           Visibility="{x:Bind HasNoIcon, Converter={StaticResource BoolToVisibility}, Mode=OneWay}" />
+                                <Image Source="{x:Bind IconSource, Mode=OneWay}"
+                                       Width="28"
+                                       Height="28"
+                                       Visibility="{x:Bind HasIcon, Converter={StaticResource BoolToVisibility}, Mode=OneWay}" />
+                            </Grid>
+                        </Border>
+                    </Button>
+                </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+
+        <ListView x:Name="RecentList"
+                  Grid.Row="2"
+                  Padding="0"
+                  Background="Transparent"
+                  SelectionMode="None"
+                  IsItemClickEnabled="True"
+                  ItemClick="OnRecentItemClick"
+                  ItemsSource="{x:Bind ViewModel.RecentItems}">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                    <Setter Property="MinHeight" Value="0" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:WebItemViewModel">
+                    <Border CornerRadius="12"
+                            Padding="10,8"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            AutomationProperties.Name="{x:Bind Title}">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid Width="28" Height="28" VerticalAlignment="Center">
+                                <Border CornerRadius="8"
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                                    <TextBlock Text="{x:Bind Initial}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Foreground="{x:Bind TileBrush}"
+                                               Visibility="{x:Bind HasNoIcon, Converter={StaticResource BoolToVisibility}, Mode=OneWay}" />
+                                </Border>
+                                <Image Source="{x:Bind IconSource, Mode=OneWay}"
+                                       Width="18"
+                                       Height="18"
+                                       Visibility="{x:Bind HasIcon, Converter={StaticResource BoolToVisibility}, Mode=OneWay}" />
+                            </Grid>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                <TextBlock Text="{x:Bind Title}"
+                                           FontSize="13"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{x:Bind Subtitle}"
+                                           FontSize="11"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <TextBlock x:Name="EmptyState"
+                   Grid.Row="2"
+                   Text="{loc:Loc Key=EmptyHistory}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   MaxWidth="240"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+    </Grid>
+</Page>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Canal de instalación directa (sin Microsoft Store).
+    Sustituye las direcciones https por las de tu servidor y firma el .msix con un certificado de
+    código cuyo emisor confíe el equipo del usuario. La versión debe coincidir con la del paquete.
+-->
+<AppInstaller
+    xmlns="http://schemas.microsoft.com/appx/appinstaller/2018"
+    Version="2.2.0.0"
+    Uri="https://example.com/Nexum/Nexum.appinstaller">
+
+    <MainPackage Name="Falbuixech.Nexum"
+                 Version="2.2.0.0"
+                 Publisher="CN=falbuixech"
+                 ProcessorArchitecture="x64"
+                 Uri="https://example.com/Nexum/Nexum_2.2.0.0_x64.msix" />
+
+    <UpdateSettings>
+        <OnLaunch HoursBetweenUpdateChecks="12" ShowPrompt="true" UpdateBlocksActivation="false" />
+        <AutomaticBackgroundTask />
+    </UpdateSettings>
+</AppInstaller>

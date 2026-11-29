@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nexum/Nexum.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nexum.Tests/Nexum.Tests.csproj" />
+  </Folder>
+</Solution>

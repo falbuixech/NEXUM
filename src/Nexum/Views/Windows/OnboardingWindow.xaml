@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Nexum.Views.Windows.OnboardingWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="using:Nexum.Localization"
+    Title="NEXUM">
+
+    <Grid x:Name="RootGrid" Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Fondo solido cuando Mica no esta disponible o esta desactivado. -->
+        <Border x:Name="SolidBackground"
+                Grid.RowSpan="2"
+                Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
+
+        <!--
+            Barra de titulo propia: flecha atras, titulo, puntos de progreso y los botones de
+            minimizar y cerrar. Los botones del sistema se ocultan en el presentador.
+        -->
+        <Grid x:Name="TitleBar"
+              Grid.Row="0"
+              Height="40"
+              Padding="8,0,4,0"
+              ColumnSpacing="8"
+              Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="TitleBackButton"
+                    Style="{StaticResource NexumCaptionButtonStyle}"
+                    Click="OnBackClick"
+                    AutomationProperties.Name="{loc:Loc Key=Previous}">
+                <FontIcon Glyph="&#xE72B;" FontSize="12" />
+            </Button>
+
+            <TextBlock Grid.Column="1"
+                       Text="{loc:Loc Key=OnboardingWelcomeTitle}"
+                       VerticalAlignment="Center"
+                       Style="{ThemeResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <StackPanel x:Name="StepDots"
+                        Grid.Column="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="{loc:Loc Key=OnboardingProgress}" />
+
+            <Button Grid.Column="3"
+                    Style="{StaticResource NexumCaptionButtonStyle}"
+                    Click="OnMinimizeClick"
+                    AutomationProperties.Name="{loc:Loc Key=Minimize}">
+                <FontIcon Glyph="&#xE921;" FontSize="10" />
+            </Button>
+
+            <Button Grid.Column="4"
+                    Style="{StaticResource NexumCaptionButtonStyle}"
+                    Click="OnCloseClick"
+                    AutomationProperties.Name="{loc:Loc Key=Close}">
+                <FontIcon Glyph="&#xE711;" FontSize="10" />
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <ScrollViewer Padding="32,8,32,96" VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="640"
+                            HorizontalAlignment="Center"
+                            Spacing="12">
+
+                    <!-- Tarjeta de cabecera con el icono del paso, el titulo y la explicacion. -->
+                    <Border Style="{StaticResource NexumCardBorderStyle}" Padding="24,22">
+                        <StackPanel Spacing="8">
+                            <Grid Width="44" Height="44" HorizontalAlignment="Center">
+                                <Border Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                        CornerRadius="{StaticResource NexumCardCorner}"
+                                        Opacity="0.14" />
+                                <FontIcon x:Name="StepIcon"
+                                          Glyph="&#xE774;"
+                                          FontSize="20"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            </Grid>
+
+                            <TextBlock x:Name="StepTitle"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap" />
+
+                            <TextBlock x:Name="StepDescription"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel x:Name="StepSettings" Spacing="8" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!--
+                Pie flotante: se superpone al contenido para que los botones queden siempre a la vista
+                aunque el paso tenga mas ajustes de los que caben en la ventana.
+            -->
+            <Border VerticalAlignment="Bottom"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,18"
+                    Padding="8"
+                    CornerRadius="{StaticResource NexumPillCorner}"
+                    Background="{ThemeResource NexumSurfaceBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="BackButton"
+                            Style="{StaticResource NexumPillButtonStyle}"
+                            Click="OnBackClick">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE76B;" FontSize="10" />
+                            <TextBlock Text="{loc:Loc Key=Previous}" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NextButton"
+                            Style="{StaticResource NexumPillAccentButtonStyle}"
+                            Click="OnNextClick">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock x:Name="NextButtonText" Text="{loc:Loc Key=Next}" />
+                            <FontIcon Glyph="&#xE76C;" FontSize="10" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

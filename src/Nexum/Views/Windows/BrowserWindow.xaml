@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Nexum.Views.Windows.BrowserWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="using:Nexum.Localization"
+    Title="NEXUM">
+
+    <Grid x:Name="RootGrid" Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Fondo sólido cuando Mica no está disponible o está desactivado. -->
+        <Border x:Name="SolidBackground"
+                Grid.RowSpan="2"
+                Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
+
+        <!-- Barra compacta: una sola fila con navegación, píldora de título y acciones. La altura sale
+             de los tokens visuales para que barra, píldora y botones sigan compartiendo la misma medida. -->
+        <Grid x:Name="ToolbarHost" Grid.Row="0" Height="{StaticResource NexumToolbarHeight}"
+              PointerEntered="OnToolbarPointerEntered" PointerMoved="OnToolbarPointerMoved" PointerExited="OnToolbarPointerExited">
+            <Border x:Name="TitleDragArea" Background="Transparent" />
+
+            <Grid Padding="6,6,6,4" ColumnSpacing="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="BackButton"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnBackClick"
+                        AutomationProperties.Name="{loc:Loc Key=BackTip}"
+                        ToolTipService.ToolTip="{loc:Loc Key=BackTip}">
+                    <FontIcon Glyph="&#xE76B;" FontSize="11" />
+                </Button>
+
+                <Button x:Name="ForwardButton"
+                        Grid.Column="1"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnForwardClick"
+                        AutomationProperties.Name="{loc:Loc Key=ForwardTip}"
+                        ToolTipService.ToolTip="{loc:Loc Key=ForwardTip}">
+                    <FontIcon Glyph="&#xE76C;" FontSize="11" />
+                </Button>
+
+                <Grid Grid.Column="2" VerticalAlignment="Center">
+                    <!-- La píldora ocupa el ancho libre y el título se recorta con puntos suspensivos:
+                         con títulos largos o ventanas estrechas nada se sale de su columna. -->
+                    <Button x:Name="TitlePill"
+                            Height="32"
+                            Padding="12,0"
+                            HorizontalAlignment="Stretch"
+                            CornerRadius="16"
+                            Background="{ThemeResource ControlFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            Click="OnPillClick"
+                            AutomationProperties.Name="{loc:Loc Key=AddressBarPlaceholder}">
+                        <Grid ColumnSpacing="6" VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Width="14" Height="14" VerticalAlignment="Center">
+                                <FontIcon x:Name="PillFallbackIcon"
+                                          Glyph="&#xE774;"
+                                          FontSize="11"
+                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <Image x:Name="PillIcon" Visibility="Collapsed" Stretch="Uniform" />
+                            </Grid>
+                            <TextBlock x:Name="PillTitle"
+                                       Grid.Column="1"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"
+                                       TextWrapping="NoWrap"
+                                       VerticalAlignment="Center" />
+                            <FontIcon Grid.Column="2"
+                                      Glyph="&#xE70D;"
+                                      FontSize="9"
+                                      VerticalAlignment="Center"
+                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
+                    </Button>
+
+                    <AutoSuggestBox x:Name="AddressBar"
+                                    Visibility="Collapsed"
+                                    VerticalAlignment="Center"
+                                    PlaceholderText="{loc:Loc Key=AddressBarPlaceholder}"
+                                    TextChanged="OnAddressTextChanged"
+                                    QuerySubmitted="OnAddressQuerySubmitted"
+                                    SuggestionChosen="OnSuggestionChosen"
+                                    KeyDown="OnAddressKeyDown"
+                                    LostFocus="OnAddressLostFocus">
+                        <AutoSuggestBox.QueryIcon>
+                            <SymbolIcon Symbol="Find" />
+                        </AutoSuggestBox.QueryIcon>
+                    </AutoSuggestBox>
+                </Grid>
+
+                <Button x:Name="PinButton"
+                        Grid.Column="3"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnPinClick"
+                        AutomationProperties.Name="{loc:Loc Key=PinTip}"
+                        ToolTipService.ToolTip="{loc:Loc Key=PinTip}">
+                    <FontIcon x:Name="PinIcon" Glyph="&#xE718;" FontSize="12" />
+                </Button>
+
+                <Button x:Name="MoreButton"
+                        Grid.Column="4"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        CornerRadius="16"
+                        Background="{ThemeResource ControlFillColorDefaultBrush}"
+                        BorderThickness="0"
+                        Click="OnMoreClick"
+                        AutomationProperties.Name="{loc:Loc Key=MoreTip}"
+                        ToolTipService.ToolTip="{loc:Loc Key=MoreTip}">
+                    <FontIcon Glyph="&#xE712;" FontSize="12" />
+                </Button>
+            </Grid>
+        </Grid>
+
+        <!-- Contenido: web, páginas locales y avisos. Se mantiene opaco para que el material
+             de fondo no interfiera con la composición de WebView2. -->
+        <Grid x:Name="ContentHost"
+              Grid.Row="1"
+              Background="Transparent">
+            <!-- Fondo opaco solo cuando hay contenido web; las páginas locales flotan sobre Mica. -->
+            <Border x:Name="WebBackdrop"
+                    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                    Visibility="Collapsed" />
+            <WebView2 x:Name="WebView" Visibility="Collapsed" />
+            <Frame x:Name="ContentFrame" />
+
+            <Border x:Name="FindBar"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Right"
+                    Margin="8"
+                    Padding="8"
+                    CornerRadius="8"
+                    Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
+                    Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBox x:Name="FindBox"
+                             Width="160"
+                             PlaceholderText="{loc:Loc Key=FindPlaceholder}"
+                             KeyDown="OnFindKeyDown" />
+                    <Button Click="OnFindNextClick"
+                            Padding="6"
+                            AutomationProperties.Name="{loc:Loc Key=FindTip}"
+                            ToolTipService.ToolTip="{loc:Loc Key=FindTip}">
+                        <FontIcon Glyph="&#xE74D;" FontSize="12" />
+                    </Button>
+                    <Button Click="OnFindCloseClick"
+                            Padding="6"
+                            AutomationProperties.Name="{loc:Loc Key=Close}"
+                            ToolTipService.ToolTip="{loc:Loc Key=Close}">
+                        <FontIcon Glyph="&#xE711;" FontSize="12" />
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <StackPanel x:Name="SnackbarHost"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Center"
+                        Margin="12"
+                        Spacing="6"
+                        MaxWidth="420" />
+        </Grid>
+
+
+        <!-- Región de arrastre de la ventana mientras la barra está recogida. Va por encima de la
+             franja de agarre para que se pueda mover la ventana desde el borde superior sin quitarle
+             a la franja los eventos de puntero. -->
+        <Border x:Name="CaptionStrip"
+                Grid.RowSpan="2"
+                Height="6"
+                VerticalAlignment="Top"
+                Background="Transparent"
+                Visibility="Collapsed" />
+    </Grid>
+</Window>
