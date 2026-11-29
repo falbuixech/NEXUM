@@ -4,6 +4,16 @@ Navegador compacto para el escritorio de Windows. NEXUM abre tus sitios favorito
 independientes y redimensionables, accesibles desde el área de notificación y la barra de tareas,
 sin obligarte a mantener abierta la ventana de un navegador tradicional.
 
+## Descarga
+
+Los ejecutables se publican en la página de versiones: https://github.com/falbuixech/NEXUM/releases/latest
+
+- **Carpeta portable** (`Nexum-2.2.0-win-x64-portable.zip`): descomprimir y ejecutar `Nexum.exe`. No
+  requiere instalación ni permisos de administrador.
+- **Paquete MSIX** (`Nexum_2.2.0.0_x64.msix`): instalación por paquete firmado. Este paquete de
+  desarrollo va sin firmar, así que para instalarlo a mano hay que confiar antes en el certificado de
+  desarrollo; el canal de Microsoft Store lo entrega firmado por la tienda.
+
 ## Qué hace
 
 - **Ventanas compactas por sitio.** Cada sitio vive en su propia ventana de 340 x 560 por defecto,
